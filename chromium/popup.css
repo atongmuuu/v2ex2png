@@ -1,0 +1,13 @@
+body {
+  width: 240px;
+  margin: 0;
+  padding: 16px;
+  background: #fffdf8;
+  color: #23352d;
+  font: 14px/1.55 system-ui, "Microsoft YaHei", sans-serif;
+}
+
+h1 { font-size: 17px; margin: 0 0 12px; }
+button { border: 0; border-radius: 7px; padding: 8px 12px; background: #215749; color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: .55; }
+p { margin: 10px 0 0; }

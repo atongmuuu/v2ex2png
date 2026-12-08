@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "V2EX 分享图片",
+  "version": "1.0.7",
+  "description": "将 V2EX 主帖和勾选的楼中楼回复导出为 PNG。",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "host_permissions": [
+    "https://cdn.v2ex.com/*",
+    "https://v2ex.com/*",
+    "https://*.v2ex.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "V2EX 分享图片",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://v2ex.com/*",
+        "https://*.v2ex.com/*"
+      ],
+      "js": [
+        "topic.js",
+        "png.js",
+        "panel.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "v2ex-share-png@v2ex2png.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
